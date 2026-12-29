@@ -23,6 +23,33 @@ dialog{padding:0;border:0;background:transparent;color:#fff;max-width:min(94vw,9
 @media(max-width:680px){html{scroll-padding-top:62px}.wrap{width:calc(100% - 30px)}.header-inner{height:56px;gap:14px}.wordmark{font-size:24px}.nav{gap:13px;font-size:11px;white-space:nowrap}.nav a{padding:12px 0}.hero{padding:38px 0 39px}.hero-inner{display:block;min-height:auto}.hero-photo{display:none}.hero h1{font-size:clamp(30px,8vw,45px);line-height:1.07}.hero-year{font-size:clamp(110px,32vw,160px);padding-bottom:10px}.hero-sub{font-size:13px;margin:8px 0 22px}.ornament{margin-bottom:15px}.primary{min-height:49px;font-size:13px;padding:0 21px}.menu-panel{margin-top:28px;padding-top:22px}.menu-top h2{font-size:20px}.menu-slide{flex-basis:84%}.track{gap:10px;margin-right:-15px;padding-right:15px;scroll-padding-left:1px}.menu-slide img{aspect-ratio:3/4}.arrow{width:36px;height:36px;top:49%}.arrow.prev{left:-9px}.arrow.next{right:1px}.section{padding:37px 0 42px}.section-head{margin-bottom:20px}.section-title{font-size:33px}.section-line{margin-top:9px;width:28px}.section-meta{font-size:11px;text-align:right}.tabs{margin-right:-15px;padding-right:15px;margin-bottom:15px;gap:7px}.tab{font-size:12px;padding:9px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:5px}.card-info{padding:10px 9px 12px}.card-name{font-size:13px}.price{font-size:15px;margin-top:3px}.zoom-icon{width:27px;height:27px;right:6px;bottom:6px}.zoom-icon:after{left:15px;top:16px}.budget-box{padding:17px 12px 13px;margin-bottom:17px}.budget-label{font-size:11px}.budget-count{font-size:11px;padding:6px 8px}.budget-ticks{grid-template-columns:repeat(4,1fr);gap:3px}.tick{font-size:10px;padding:6px 1px}.results-head{margin-bottom:12px}.results-head p{font-size:11px}.sort{font-size:11px;padding:8px 5px;max-width:140px}.footer{padding:22px 0}.footer-inner{align-items:flex-start;gap:10px}.footer p{font-size:10px;margin-top:5px}.backtop{font-size:11px;margin-top:8px}.close{top:10px;right:9px}.light-img{max-height:85vh}}
 @media(max-width:360px){.nav{gap:8px;font-size:10px}.header-inner{gap:10px}.wordmark{font-size:22px}.section-title{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* V2 — compact spacing, two-handle price filter and subtle interactions */
+.hero{padding:35px 0 38px;transition:padding-bottom .35s ease}.hero.menu-open{padding-bottom:26px}
+.section{padding:23px 0 26px}.section-head{margin-bottom:18px}.header-tag{display:none}
+.primary{background:linear-gradient(120deg,#a32b40,#6b101f,#871b31,#a32b40);background-size:250% 250%;animation:menu-invite 5.4s ease-in-out infinite;transition:box-shadow .25s ease;will-change:transform,background-position}.primary:hover{background:linear-gradient(120deg,#a32b40,#6b101f,#871b31,#a32b40);background-size:250% 250%;box-shadow:0 7px 18px #831b3035}.primary[aria-expanded=true]{animation:none;background-position:50% 50%;transform:none}
+@keyframes menu-invite{0%,100%{transform:scale(1);background-position:0% 50%}50%{transform:scale(1.035);background-position:100% 50%}}
+.menu-panel{display:grid;grid-template-rows:0fr;opacity:0;padding:0;margin:0;border:0;transition:grid-template-rows .42s cubic-bezier(.22,.68,.28,1),opacity .3s ease,margin .42s,padding .42s}
+.menu-panel.is-open{grid-template-rows:1fr;opacity:1;margin-top:16px;padding-top:20px;border-top:1px solid var(--border)}.menu-panel-inner{overflow:hidden;min-height:0}.menu-panel .carousel{padding:0 2px 4px}.menu-slide{border:0;border-radius:0;background:transparent;overflow:visible}.menu-slide img{background:transparent;object-fit:contain;border-radius:4px}.menu-slide span{padding:7px 0 0}.track{padding:0;cursor:grab;user-select:none}.track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.track.dragging .menu-slide{cursor:grabbing}.track img{user-select:none;-webkit-user-drag:none}
+.arrow{height:42px;width:42px;top:calc(50% - 13px);border:1px solid #e1d4d1;background:#fff;color:var(--red);box-shadow:0 4px 13px #36121c24;display:grid;place-items:center}.arrow.prev{left:8px}.arrow.next{right:8px}.arrow .chev{width:11px;height:11px;transform:translateX(-2px) rotate(-45deg);border-width:0 3px 3px 0}.arrow.prev .chev{transform:translateX(2px) rotate(135deg)}
+.sub-title{font:600 clamp(22px,2.6vw,31px)/1.15 var(--heading);color:var(--ink);margin:0 0 14px}.budget-section{scroll-margin-top:76px}.budget-box{padding:18px 24px 13px;margin-bottom:17px;background:#fdfaf8}.budget-heading{margin-bottom:6px}.dual-range{height:35px;position:relative;margin:10px 1px 0;--lo:0%;--hi:100%}.range-track{position:absolute;height:7px;background:#e9dedc;top:14px;left:13px;right:13px;border-radius:9px;cursor:pointer}.range-fill{height:100%;background:var(--red);position:absolute;left:var(--lo);right:calc(100% - var(--hi));border-radius:9px}.range-input{position:absolute;inset:0;width:100%;height:35px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;pointer-events:none;touch-action:pan-y}.range-input::-webkit-slider-runnable-track{background:transparent;height:35px}.range-input::-moz-range-track{background:transparent;height:35px}.range-input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;margin-top:4px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px var(--red),0 2px 6px #0002;cursor:ew-resize}.range-input::-moz-range-thumb{pointer-events:auto;width:21px;height:21px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px var(--red);cursor:ew-resize}.range-input:focus-visible{outline:0}.range-input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--gold);outline-offset:4px}.range-input:focus-visible::-moz-range-thumb{outline:2px solid var(--gold);outline-offset:4px}.budget-ticks{grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;margin:0 10px;height:25px;align-items:center}.tick{visibility:hidden;font-size:11px;padding:3px 0;text-align:center;background:none}.tick.shown{visibility:visible}.results-head{margin-bottom:13px}.results-head p{font-weight:600;color:var(--ink)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pagination{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px}.page-button{display:grid;place-items:center;height:36px;min-width:36px;padding:0 9px;background:#fff;border:1px solid var(--border);border-radius:4px;font-size:13px;font-weight:600;color:var(--red)}.page-button.active{background:var(--red);border-color:var(--red);color:#fff}.page-prev .chev{transform:translateX(2px) rotate(135deg)}.page-next .chev{transform:translateX(-2px) rotate(-45deg)}.set-section{border-top:1px solid var(--border);margin-top:25px;padding-top:22px}.single-section{border-top:1px solid var(--border)}
+.retail-prices{display:grid;gap:5px;margin-top:9px}.retail-row{display:grid;grid-template-columns:auto minmax(6px,1fr) 40px;gap:5px;align-items:baseline;font-size:12px;white-space:nowrap}.retail-size{color:var(--muted)}.retail-dots{border-bottom:1px dotted #d0bcb6;transform:translateY(-2px)}.retail-price{color:var(--red);text-align:left;font-weight:700;font-variant-numeric:tabular-nums}.single-section .card-name{min-height:2.7em}
+#lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;opacity:0;transition:opacity .18s ease}#lightbox.visible{opacity:1}#lightbox::backdrop{background:rgba(23,13,14,0);transition:background .18s ease}#lightbox.visible::backdrop{background:rgba(23,13,14,.92)}.light-viewport{position:absolute;inset:0;display:flex;overflow:auto;padding:24px;overscroll-behavior:contain}.light-frame{position:relative;margin:auto;flex:none;transform:scale(.98);transition:transform .18s ease;line-height:0}.visible .light-frame{transform:scale(1)}.light-img{display:block;width:auto;height:auto;max-width:min(92vw,950px);max-height:86vh;max-height:86dvh;object-fit:contain;border-radius:5px;background:#fff}.light-frame .close{position:absolute;right:-12px;top:-12px;z-index:2;background:#211518e8;box-shadow:0 2px 12px #0005;border:1px solid #fff8;width:42px;height:42px}.light-frame .close:before,.light-frame .close:after{top:19px;left:11px}.zoomed .light-frame{transform:none}.zoomed .light-img{width:var(--zoom-width);max-width:none;max-height:none}.zoomed .close{position:fixed;top:16px;right:16px}@media (hover:hover) and (pointer:fine){.light-img{cursor:zoom-in}.zoomed .light-img{cursor:zoom-out}}
+@media(max-width:680px){.hero{padding:23px 0 24px}.hero.menu-open{padding-bottom:16px}.section{padding:15px 0 17px}.section-head{margin-bottom:14px}.primary{animation-duration:5.4s}.menu-panel.is-open{margin-top:16px;padding-top:13px}.menu-panel .carousel{padding:0 0 4px}.menu-slide{flex-basis:84%}.track{margin-right:0;padding-right:0;gap:10px}.arrow{width:36px;height:36px}.arrow.prev{left:5px}.arrow.next{right:5px}.arrow .chev{width:9px;height:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.budget-box{padding:13px 10px 10px;margin-bottom:13px}.sub-title{font-size:23px;margin-bottom:9px}.budget-ticks{grid-template-columns:repeat(4,1fr);margin:0 3px;height:42px;row-gap:1px}.tick{font-size:10px}.range-value{font-size:26px}.pagination{margin-top:14px}.set-section{margin-top:18px;padding-top:15px}.retail-row{font-size:11px;grid-template-columns:auto minmax(4px,1fr) 34px;gap:3px}.retail-prices{margin-top:6px;gap:4px}.single-section .card-name{min-height:2.7em}.light-viewport{padding:14px}.light-img{max-width:calc(100vw - 28px);max-height:84dvh}.light-frame .close{right:0;top:-17px;width:35px;height:35px}.light-frame .close:before,.light-frame .close:after{top:16px;left:8px}}
+@media(prefers-reduced-motion:reduce){.primary{animation:none!important}}
+
+
+/* V2.1 – headings, clean range, pill CTA and compact retail cards */
+.sub-title{font-family:var(--body);font-weight:700;font-size:clamp(19px,2.1vw,27px);line-height:1.3;text-transform:none;letter-spacing:-.025em;margin-bottom:13px}
+.primary{border-radius:999px}
+.budget-box{padding-bottom:15px}.dual-range{margin-bottom:0}
+.single-section .grid{align-items:start}
+.single-section .card-name{min-height:0}
+.single-section .retail-prices{margin-top:5px;gap:4px}
+.single-section .card-info{padding-bottom:5px}
+.closing-note{padding:10px 0 26px;text-align:center;font-size:14px;line-height:1.6;font-style:italic;color:var(--ink)}
+@media(max-width:680px){.sub-title{font-size:20px;margin-bottom:10px}.budget-box{padding-bottom:10px}.single-section .retail-prices{margin-top:4px;gap:4px}.single-section .card-info{padding-bottom:4px}.closing-note{padding:7px 0 20px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -30,7 +57,7 @@ dialog{padding:0;border:0;background:transparent;color:#fff;max-width:min(94vw,9
   <div class="wrap header-inner">
     <a class="wordmark" href="#top" aria-label="Ms Sấy — về đầu trang">Ms Sấy</a>
     <nav class="nav" aria-label="Danh mục"><a href="#sets">Set quà</a><a href="#budget">Ngân sách</a><a href="#mon">Từng món</a></nav>
-    <span class="header-tag">QUÀ TẾT 2027</span>
+  
   </div>
 </header>
 <main>
@@ -47,95 +74,136 @@ dialog{padding:0;border:0;background:transparent;color:#fff;max-width:min(94vw,9
    </div>
    <div class="hero-photo right"><img data-img="images/SetQua2027/Dinh-mui-1.png" alt="Set quà Đinh Mùi 1" width="250" height="250" decoding="async"></div>
   </div>
-  <div class="menu-panel" id="menu-panel" hidden>
+  <div class="menu-panel" id="menu-panel" aria-hidden="true" inert><div class="menu-panel-inner">
    <div class="menu-top"><h2>Menu Set quà Tết</h2><span class="menu-count" id="menu-count" aria-live="polite">1 / 6</span></div>
    <div class="carousel">
      <div class="track" id="menu-track" aria-label="6 trang menu, vuốt để xem"></div>
      <button class="arrow prev" id="prev" aria-label="Trang menu trước"><i class="chev" aria-hidden="true"></i></button>
      <button class="arrow next" id="next" aria-label="Trang menu tiếp theo"><i class="chev" aria-hidden="true"></i></button>
    </div>
-  </div>
+  </div></div>
  </div>
 </section>
 <section class="section" id="sets">
  <div class="wrap">
-  <div class="section-head"><div><h2 class="section-title">Xem từng set quà</h2><div class="section-line"></div></div><span class="section-meta" id="set-count" aria-live="polite"></span></div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Dòng quà Tết"></div>
-  <div class="grid" id="set-grid" role="tabpanel" aria-label="Set quà trong dòng đã chọn"></div>
- </div>
-</section>
-<section class="section alt" id="budget">
- <div class="wrap">
-  <div class="section-head"><div><h2 class="section-title">Mua theo ngân sách</h2><div class="section-line"></div></div></div>
-  <div class="budget-box">
-   <div class="budget-heading"><div><label for="budget-slider" class="budget-label">Kéo thanh trượt để chọn khoảng giá</label><div class="range-value" id="range-value"></div></div><span class="budget-count" id="budget-count" aria-live="polite"></span></div>
-   <input id="budget-slider" class="budget-input" type="range" min="0" max="7" step="1" value="0" aria-label="Khoảng ngân sách">
-   <div class="budget-ticks" id="ticks"></div>
+  <div class="section-head"><h2 class="section-title">Xem từng set quà</h2></div>
+  <div id="budget" class="budget-section">
+   <h3 class="sub-title">Mua theo ngân sách</h3>
+   <div class="budget-box">
+    <div class="budget-heading"><div><div class="budget-label">Kéo hai đầu để chọn khoảng giá</div><div class="range-value" id="range-value" aria-live="polite"></div></div></div>
+    <div class="dual-range" id="dual-range">
+     <div class="range-track" id="range-track"><div class="range-fill"></div></div>
+     <input class="range-input" type="range" id="min-price" min="50" max="450" step="50" value="50" aria-label="Ngân sách tối thiểu">
+     <input class="range-input" type="range" id="max-price" min="50" max="450" step="50" value="450" aria-label="Ngân sách tối đa">
+    </div>
+    
+   </div>
+   <div class="results-head"><p id="results-label" aria-live="polite"></p><select class="sort" id="sort" aria-label="Sắp xếp sản phẩm"><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="name">Tên A–Z</option></select></div>
+   <div class="grid" id="budget-grid"></div>
+   <nav class="pagination" id="pagination" aria-label="Trang kết quả ngân sách"></nav>
   </div>
-  <div class="results-head"><p id="results-label"></p><select class="sort" id="sort" aria-label="Sắp xếp sản phẩm"><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="name">Tên A–Z</option></select></div>
-  <div class="grid" id="budget-grid" aria-live="polite"></div>
+  <div class="set-section">
+   <h3 class="sub-title">Xem BST Set Quà</h3>
+   <div class="tabs" id="tabs" role="tablist" aria-label="Dòng quà Tết"></div>
+   <div class="grid" id="set-grid" role="tabpanel" aria-label="Set quà trong dòng đã chọn"></div>
+  </div>
  </div>
 </section>
-<section class="section" id="mon">
+<section class="section single-section" id="mon">
  <div class="wrap">
-  <div class="section-head"><div><h2 class="section-title">Xem lẻ từng món</h2><div class="section-line"></div></div><span class="section-meta" id="mon-count"></span></div>
+  <div class="section-head"><h2 class="section-title">Xem lẻ từng món</h2></div>
   <div class="grid" id="mon-grid"></div>
  </div>
 </section>
+<p class="closing-note wrap">Inbox cho Ms. Sấy ngay để Sấy tư vấn bạn Set quà 2027 ưng ý nhất cho mùa Tết này nhé!</p>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="wordmark" href="#top">Ms Sấy</a><p>Trái cây giòn, dẻo, healthy</p></div><a class="backtop" href="#top">Về đầu trang <i class="chev" aria-hidden="true"></i></a></div></footer>
-<dialog id="lightbox" aria-label="Xem ảnh phóng lớn"><button class="close" id="close-lightbox" aria-label="Đóng ảnh"></button><img class="light-img" id="light-img" alt=""><p class="light-label" id="light-label"></p></dialog>
+<dialog id="lightbox" aria-label="Xem ảnh phóng lớn"><div class="light-viewport" id="light-viewport"><div class="light-frame" id="light-frame"><img class="light-img" id="light-img" alt=""><button class="close" id="close-lightbox" aria-label="Đóng ảnh"></button></div></div></dialog>
 <script>
 "use strict";
 // Dữ liệu sản phẩm: giá tính theo nghìn đồng. Tên file viết đúng như trên GitHub.
 const groups = [
+ {name:"Phú Quý",slug:"Phu-quy",prices:[270,270,270,260]},
+ {name:"Thịnh Vượng",slug:"Thinh-vuong",prices:[205,205,225,220]},
+ {name:"Đại Cát",slug:"Dai-cat",prices:[245,295]},
+ {name:"Đoàn Viên",slug:"Doan-vien",prices:[445,280]},
+ {name:"Đại Phát",slug:"Dai-phat",prices:[340,330]},
+ {name:"Tài Lộc",slug:"Tai-loc",prices:[405,420]},
+ {name:"Xuân An",slug:"Xuan-an",prices:[215,255,205]},
  {name:"Lộc Phát",slug:"Loc-phat",prices:[135,95,180,215,225,195]},
  {name:"Đinh Mùi",slug:"Dinh-mui",prices:[300,275,300,320,340,420]},
  {name:"An Khang",slug:"An-khang",prices:[210,265]},
- {name:"Cát Tường",slug:"Cat-tuong",prices:[300,300],shared:true},
- {name:"Đại Cát",slug:"Dai-cat",prices:[245,295]},
- {name:"Đại Phát",slug:"Dai-phat",prices:[340,330]},
- {name:"Đoàn Viên",slug:"Doan-vien",prices:[445,280]},
- {name:"Phú Quý",slug:"Phu-quy",prices:[270,270,270,260]},
- {name:"Tài Lộc",slug:"Tai-loc",prices:[405,420]},
- {name:"Thịnh Vượng",slug:"Thinh-vuong",prices:[205,205,225,220]},
- {name:"Xuân An",slug:"Xuan-an",prices:[215,255,205]}
+ {name:"Cát Tường",slug:"Cat-tuong",prices:[300,300],shared:true}
 ];
 const products=groups.flatMap((g,gi)=>g.prices.map((price,i)=>({group:gi,name:g.name+" "+(i+1),price,shared:!!g.shared,path:"images/SetQua2027/"+g.slug+(g.shared?"":"-"+(i+1))+".png"})));
-const combos=["Combo Mứt.png","Combo chuối.png","Combo dâu.png","Combo mãng cầu.png","Combo mít.png","Combo nấm.png","Combo sữa chua.png","Combo xoài.png","combo quất.png","combo ổi.png"].map(file=>({name:file.replace(/\.png$/i,"").replace(/^combo/i,"Combo"),path:"images/Mon/"+file}));
+// Giá lẻ tham chiếu từ bảng menu do Ms Sấy cung cấp (nghìn đồng).
+const combos=[
+ {file:"Combo Mứt.png",name:"Mứt sấu / mơ / mận",prices:[[300,50],[600,80]]},
+ {file:"Combo chuối.png",name:"Chuối sấy mộc",prices:[[300,25],[600,30],[1200,45]]},
+ {file:"Combo dâu.png",name:"Dâu tây sấy thăng hoa",prices:[[300,45],[600,80],[1200,150]]},
+ {file:"Combo mãng cầu.png",name:"Mãng cầu sấy muối ớt",prices:[[300,50],[600,95]]},
+ {file:"Combo mít.png",name:"Mít Thái sấy",prices:[[300,30],[600,40],[1200,65]]},
+ {file:"Combo nấm.png",name:"Nấm đông cô sấy thăng hoa",prices:[[300,50],[600,90],[1200,160]]},
+ {file:"Combo sữa chua.png",name:"Sữa chua sấy thăng hoa",prices:[[300,45],[600,80],[1200,140]]},
+ {file:"Combo xoài.png",name:"Xoài sấy dẻo nguyên vị / muối ớt",prices:[[300,35],[600,70],[1200,125]]},
+ {file:"combo quất.png",name:"Quất trần bì",prices:[[300,40],[600,70]]},
+ {file:"combo ổi.png",name:"Ổi hồng sấy muối ớt",prices:[[300,45],[600,90]]}
+].map(item=>({...item,path:"images/Mon/"+item.file}));
 const menuImages=Array.from({length:6},(_,i)=>({name:"Menu — Trang "+(i+1),path:"images/menu/Menu-0"+(i+1)+".jpg"}));
-const rawBase="https://raw.githubusercontent.com/quangdc012/tet-catalogue/main/";
-const onGitHubPages=location.hostname==="quangdc012.github.io";
+const rawBase="https://raw.githubusercontent.com/ms-say/tet-catalogue/main/";
+const onGitHubPages=location.hostname==="ms-say.github.io";
 const encPath=path=>path.split("/").map(encodeURIComponent).join("/");
 function source(path){return (onGitHubPages?"./":rawBase)+encPath(path)}
 function setImage(img,path){img.src=source(path);if(onGitHubPages){img.onerror=()=>{img.onerror=null;img.src=rawBase+encPath(path)}}}
 const byId=id=>document.getElementById(id);
-const money=price=>new Intl.NumberFormat("vi-VN").format(price*1000)+" đ";
+const money=price=>new Intl.NumberFormat("vi-VN").format(price*1000)+" VNĐ";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-const lightbox=byId("lightbox");
-function openImage(item){const image=byId("light-img");image.alt=item.name;setImage(image,item.path);byId("light-label").textContent=item.name+(item.price!==undefined?" · "+money(item.price):"");lightbox.showModal();document.body.style.overflow="hidden"}
-byId("close-lightbox").addEventListener("click",()=>lightbox.close());lightbox.addEventListener("click",e=>{if(e.target===lightbox)lightbox.close()});lightbox.addEventListener("close",()=>{document.body.style.overflow=""});
-function card(item){const article=el("article","card");const button=el("button","card-image");button.type="button";button.setAttribute("aria-label","Phóng to ảnh "+item.name);const img=el("img");img.alt=item.name;img.loading="lazy";img.decoding="async";img.width=600;img.height=600;setImage(img,item.path);button.append(img,el("span","zoom-icon"));button.lastChild.setAttribute("aria-hidden","true");button.addEventListener("click",()=>openImage(item));const info=el("div","card-info");info.append(el("h3","card-name",item.name));if(item.price!==undefined)info.append(el("p","price",money(item.price)));if(item.shared)info.append(el("small","shared","Ảnh chung dòng Cát Tường"));article.append(button,info);return article}
-function renderGrid(container,items){container.replaceChildren();if(!items.length){container.append(el("p","empty","Chưa có set quà trong khoảng ngân sách này."));return}const frag=document.createDocumentFragment();items.forEach(item=>frag.append(card(item)));container.append(frag)}
+const lightbox=byId("lightbox"), lightImg=byId("light-img"), lightViewport=byId("light-viewport"), lightFrame=byId("light-frame");
+const desktopZoom=matchMedia("(hover:hover) and (pointer:fine)");
+const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)");
+let closeTimer=0,lastFocus=null;
+function resetZoom(){lightbox.classList.remove("zoomed");lightImg.style.removeProperty("--zoom-width");lightViewport.scrollTo(0,0)}
+function openImage(item){clearTimeout(closeTimer);lastFocus=document.activeElement;resetZoom();lightImg.alt=item.name;setImage(lightImg,item.path);if(!lightbox.open)lightbox.showModal();document.body.style.overflow="hidden";requestAnimationFrame(()=>requestAnimationFrame(()=>lightbox.classList.add("visible")))}
+function closeImage(){lightbox.classList.remove("visible");clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(lightbox.open)lightbox.close()},reducedMotion.matches?0:180)}
+function toggleZoom(){if(!desktopZoom.matches||!lightImg.naturalWidth)return;if(lightbox.classList.contains("zoomed")){resetZoom();return}const width=lightImg.getBoundingClientRect().width;lightImg.style.setProperty("--zoom-width",width*1.5+"px");lightbox.classList.add("zoomed");requestAnimationFrame(()=>{lightViewport.scrollLeft=(lightViewport.scrollWidth-lightViewport.clientWidth)/2;lightViewport.scrollTop=(lightViewport.scrollHeight-lightViewport.clientHeight)/2})}
+lightImg.addEventListener("click",toggleZoom);
+byId("close-lightbox").addEventListener("click",closeImage);
+lightbox.addEventListener("cancel",e=>{e.preventDefault();closeImage()});
+lightViewport.addEventListener("click",e=>{if(e.target===lightViewport)closeImage()});
+lightbox.addEventListener("close",()=>{resetZoom();document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})});
+function card(item){const article=el("article","card");const button=el("button","card-image");button.type="button";button.setAttribute("aria-label","Phóng to ảnh "+item.name);const img=el("img");img.alt=item.name;img.loading="lazy";img.decoding="async";img.width=600;img.height=600;setImage(img,item.path);button.append(img,el("span","zoom-icon"));button.lastChild.setAttribute("aria-hidden","true");button.addEventListener("click",()=>openImage(item));const info=el("div","card-info");info.append(el("h3","card-name",item.name));if(item.price!==undefined)info.append(el("p","price",money(item.price)));if(item.prices){const list=el("div","retail-prices");item.prices.forEach(([size,price])=>{const row=el("div","retail-row");row.append(el("span","retail-size","Hũ "+size+"ml"),el("span","retail-dots"),el("strong","retail-price",price+"K"));list.append(row)});info.append(list)}if(item.shared)info.append(el("small","shared","Ảnh chung dòng Cát Tường"));article.append(button,info);return article}
+function renderGrid(container,items){container.replaceChildren();if(!items.length){container.append(el("p","empty","Chưa có set quà trong khoảng ngân sách này."));return}const frag=document.createDocumentFragment();items.forEach(item=>frag.append(card(item)));container.append(frag);if(!reducedMotion.matches)container.animate([{opacity:.38,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:230,easing:"ease-out"})}
 // Chỉ tải ảnh hero trên desktop.
 if(matchMedia("(min-width: 681px)").matches)document.querySelectorAll("[data-img]").forEach(img=>setImage(img,img.dataset.img));
 let selected=0;const tabs=byId("tabs");const setGrid=byId("set-grid");
-function selectGroup(index,focus=false,scroll=true){selected=index;[...tabs.children].forEach((tab,i)=>{tab.setAttribute("aria-selected",String(i===index));tab.tabIndex=i===index?0:-1});setGrid.setAttribute("aria-labelledby","tab-"+index);const items=products.filter(p=>p.group===index);renderGrid(setGrid,items);byId("set-count").textContent=items.length+" set quà";const tab=tabs.children[index];if(scroll)tab.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});if(focus)tab.focus({preventScroll:true})}
+function selectGroup(index,focus=false,scroll=true){selected=index;[...tabs.children].forEach((tab,i)=>{tab.setAttribute("aria-selected",String(i===index));tab.tabIndex=i===index?0:-1});setGrid.setAttribute("aria-labelledby","tab-"+index);const items=products.filter(p=>p.group===index);renderGrid(setGrid,items);const tab=tabs.children[index];if(scroll)tab.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});if(focus)tab.focus({preventScroll:true})}
 groups.forEach((g,i)=>{const tab=el("button","tab",g.name);tab.type="button";tab.id="tab-"+i;tab.setAttribute("role","tab");tab.setAttribute("aria-controls","set-grid");tab.addEventListener("click",()=>selectGroup(i));tab.addEventListener("keydown",e=>{let next;if(e.key==="ArrowRight")next=(i+1)%groups.length;else if(e.key==="ArrowLeft")next=(i+groups.length-1)%groups.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=groups.length-1;else return;e.preventDefault();selectGroup(next,true)});tabs.append(tab)});
 selectGroup(0,false,false);
-// 8 khoảng giá, hai đầu đều tính: sản phẩm 300k xuất hiện ở cả 250–300k và 300–350k.
-const slider=byId("budget-slider"), ticks=byId("ticks"), sort=byId("sort");
-for(let i=0;i<8;i++){const t=el("button","tick",(50+i*50)+"–"+(100+i*50)+"k");t.type="button";t.addEventListener("click",()=>{slider.value=i;updateBudget()});ticks.append(t)}
-function updateBudget(){const i=Number(slider.value),lo=50+i*50,hi=lo+50;slider.style.setProperty("--progress",i/7*100+"%");slider.setAttribute("aria-valuetext",money(lo)+" đến "+money(hi));byId("range-value").textContent=lo+".000 – "+hi+".000 đ";[...ticks.children].forEach((t,idx)=>{t.classList.toggle("active",idx===i);t.setAttribute("aria-pressed",String(idx===i))});const items=products.filter(p=>p.price>=lo && p.price<=hi);items.sort((a,b)=>sort.value==="name"?a.name.localeCompare(b.name,"vi",{numeric:true}):sort.value==="price-desc"?b.price-a.price:a.price-b.price);byId("budget-count").textContent=items.length+" set quà";byId("results-label").textContent="Kết quả trong khoảng "+lo+"–"+hi+"k";renderGrid(byId("budget-grid"),items)}
-slider.addEventListener("input",updateBudget);sort.addEventListener("change",updateBudget);updateBudget();
-renderGrid(byId("mon-grid"),combos);byId("mon-count").textContent=combos.length+" combo";
+// Range: 2 đầu độc lập, bước 50.000 đ, lọc bao gồm cả hai mốc.
+const low=byId("min-price"),high=byId("max-price"),range=byId("dual-range"),sort=byId("sort"),pagination=byId("pagination");
+let currentPage=1,filtered=[];
+const pageSize=12;
+function pageButton(label,page,kind=""){const b=el("button","page-button "+kind,label);b.type="button";b.addEventListener("click",()=>{currentPage=page;renderBudgetPage();byId("results-label").scrollIntoView({block:"start",behavior:reducedMotion.matches?"instant":"smooth"})});return b}
+function renderBudgetPage(){const total=Math.ceil(filtered.length/pageSize);currentPage=Math.min(Math.max(1,currentPage),Math.max(1,total));renderGrid(byId("budget-grid"),filtered.slice((currentPage-1)*pageSize,currentPage*pageSize));pagination.replaceChildren();pagination.hidden=total<=1;if(total<=1)return;const previous=pageButton("",currentPage-1,"page-prev");previous.setAttribute("aria-label","Trang trước");previous.append(el("i","chev"));previous.disabled=currentPage===1;pagination.append(previous);for(let i=1;i<=total;i++){const b=pageButton(String(i),i);if(i===currentPage){b.classList.add("active");b.setAttribute("aria-current","page")}pagination.append(b)}const nextButton=pageButton("",currentPage+1,"page-next");nextButton.setAttribute("aria-label","Trang sau");nextButton.append(el("i","chev"));nextButton.disabled=currentPage===total;pagination.append(nextButton)}
+function updateBudget(changed){let lo=Number(low.value),hi=Number(high.value);if(lo>hi){if(changed===low){low.value=hi;lo=hi}else{high.value=lo;hi=lo}}range.style.setProperty("--lo",(lo-50)/400*100+"%");range.style.setProperty("--hi",(hi-50)/400*100+"%");low.style.zIndex=lo===450?4:2;high.style.zIndex=3;low.setAttribute("aria-valuetext",money(lo));high.setAttribute("aria-valuetext",money(hi));byId("range-value").textContent=money(lo)+" – "+money(hi);filtered=products.filter(p=>p.price>=lo&&p.price<=hi);filtered.sort((a,b)=>sort.value==="name"?a.name.localeCompare(b.name,"vi",{numeric:true}):sort.value==="price-desc"?b.price-a.price:a.price-b.price);byId("results-label").textContent="Có "+filtered.length+" Set quà phù hợp";currentPage=1;renderBudgetPage()}
+low.addEventListener("input",()=>updateBudget(low));high.addEventListener("input",()=>updateBudget(high));sort.addEventListener("change",()=>updateBudget());
+byId("range-track").addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect(),v=Math.min(450,Math.max(50,Math.round(((e.clientX-r.left)/r.width*400+50)/50)*50));const l=Number(low.value),h=Number(high.value);const target=l===h?(v<l?low:high):(Math.abs(v-l)<Math.abs(v-h)?low:high);target.value=v;updateBudget(target)});
+updateBudget();
+renderGrid(byId("mon-grid"),combos);
 // Menu mở theo yêu cầu, không tải 6 ảnh trước khi bấm nút.
 const toggle=byId("menu-toggle"),panel=byId("menu-panel"),track=byId("menu-track"),prev=byId("prev"),next=byId("next");
 let menuBuilt=false;
 function updateCarousel(){if(!menuBuilt)return;const slide=track.firstElementChild;const stride=slide.offsetWidth+parseFloat(getComputedStyle(track).gap);if(stride<=0)return;const idx=Math.min(5,Math.round(track.scrollLeft/stride));const visible=matchMedia("(max-width: 680px)").matches?1:3;byId("menu-count").textContent=(idx+1)+(visible>1?"–"+Math.min(6,idx+visible):"")+" / 6";prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4}
 function moveCarousel(direction){const stride=track.firstElementChild.offsetWidth+parseFloat(getComputedStyle(track).gap);track.scrollBy({left:direction*stride,behavior:"smooth"})}
 prev.addEventListener("click",()=>moveCarousel(-1));next.addEventListener("click",()=>moveCarousel(1));track.addEventListener("scroll",updateCarousel,{passive:true});window.addEventListener("resize",updateCarousel);
-toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));panel.hidden=!open;if(!open)return;if(!menuBuilt){menuImages.forEach((item,i)=>{const button=el("button","menu-slide");button.type="button";button.setAttribute("aria-label","Phóng to "+item.name);const img=el("img");img.alt=item.name;img.loading=i<3?"eager":"lazy";img.decoding="async";setImage(img,item.path);button.append(img,el("span","", "Trang "+(i+1)));button.addEventListener("click",()=>openImage(item));track.append(button)});menuBuilt=true}requestAnimationFrame(()=>{updateCarousel();panel.scrollIntoView({behavior:"smooth",block:"nearest"})})});
+toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));panel.setAttribute("aria-hidden",String(!open));panel.inert=!open;panel.classList.toggle("is-open",open);panel.closest(".hero").classList.toggle("menu-open",open);if(!open)return;if(!menuBuilt){menuImages.forEach((item,i)=>{const button=el("button","menu-slide");button.type="button";button.setAttribute("aria-label","Phóng to "+item.name);const img=el("img");img.alt=item.name;img.loading=i<3?"eager":"lazy";img.decoding="async";img.draggable=false;setImage(img,item.path);button.append(img,el("span","", "Trang "+(i+1)));button.addEventListener("click",()=>openImage(item));track.append(button)});menuBuilt=true}requestAnimationFrame(updateCarousel)});
+let drag=null,suppressClick=0;
+track.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,start:track.scrollLeft,moved:false};});
+track.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<5)return;if(!drag.moved){drag.moved=true;track.setPointerCapture(e.pointerId);track.classList.add("dragging")}track.scrollLeft=drag.start-dx;e.preventDefault()});
+function stopDrag(e){if(!drag||drag.id!==e.pointerId)return;if(drag.moved){suppressClick=performance.now()+300;track.classList.remove("dragging");const stride=track.firstElementChild.offsetWidth+parseFloat(getComputedStyle(track).gap);track.scrollTo({left:Math.round(track.scrollLeft/stride)*stride,behavior:"smooth"});if(track.hasPointerCapture(e.pointerId))track.releasePointerCapture(e.pointerId)}drag=null}
+track.addEventListener("pointerup",stopDrag);track.addEventListener("pointercancel",stopDrag);track.addEventListener("pointerleave",e=>{if(drag&&!drag.moved)drag=null});
+track.addEventListener("click",e=>{if(performance.now()<suppressClick){e.preventDefault();e.stopImmediatePropagation()}},true);
 </script>
 </body>
 </html>
+
